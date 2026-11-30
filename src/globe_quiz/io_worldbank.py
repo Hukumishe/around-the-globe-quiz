@@ -111,8 +111,9 @@ def _retryable(exc: HTTPError) -> bool:
 def _read_json(url: str, timeout: float, attempts: int = DOWNLOAD_ATTEMPTS) -> list:
     """Download one URL and decode a JSON list.
 
-    Network failures, HTTP 429, and HTTP 5xx are tried again with a pause
-    of 1, then 2, then 4 seconds. A rejected request is not tried again.
+    Network failures, HTTP 429, and HTTP 5xx are tried again. The pause
+    doubles after each failed attempt: with three attempts, that is 1 and
+    then 2 seconds. A rejected request is not tried again.
 
     Parameters
     ----------
