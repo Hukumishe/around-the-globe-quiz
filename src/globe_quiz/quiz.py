@@ -350,7 +350,8 @@ def generate_question(
     generator = rng or np.random.default_rng()
 
     if kind == "neighbour":
-        borders = [str(code) for code in _names(subject["borders"])]
+        # Sorted, because set order changes between Python runs.
+        borders = sorted(str(code) for code in _names(subject["borders"]))
         if not borders:
             raise RuntimeError(f"{country_code} has no land neighbours to ask about")
         answer_code = str(generator.choice(borders))
